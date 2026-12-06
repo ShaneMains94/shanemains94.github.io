@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Alt Art Arcade: returning to dashboard</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111218;color:#f1f0f7;font:16px/1.5 system-ui,sans-serif;text-align:center}a{color:#22d3ee}</style></head>
+<body><main><h1>Connecting to your dashboard…</h1><p id="m">If nothing happens, <a id="l" href="http://127.0.0.1:8080/">open the dashboard</a>.</p></main>
+<script>
+{const q=new URLSearchParams(location.search);const out=new URLSearchParams();
+for(const k of ["code","state","error","error_description","scopes"]){if(q.has(k))out.set(k,q.get(k))}
+const target="http://127.0.0.1:8080/auth/tiktok/callback/?"+out.toString();
+document.getElementById("l").href=target;history.replaceState(null,"",location.pathname);location.replace(target);}
+</script></body></html>
